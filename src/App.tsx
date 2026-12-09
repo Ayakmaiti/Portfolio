@@ -27,7 +27,20 @@ function vcard(){const l=['BEGIN:VCARD','VERSION:3.0',`FN:${me.name}`,`TITLE:${m
  if(me.email)l.push(`EMAIL:${me.email}`);if(me.phone)l.push(`TEL:${me.phone}`);l.push('END:VCARD')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\r\n')],{type:'text/vcard'}));a.download='aya-kmaiti.vcf';a.click()}
 
+
+const CV=()=><div className="cvp"><div className="noprint" style={{display:'flex',gap:'.6rem',marginBottom:'1rem'}}><a className="btn" href="#home">← Portfolio</a><button className="btn w" onClick={()=>window.print()}>Télécharger en PDF</button></div>
+ <header><div><h1>Aya Kmaiti</h1><b>{me.title}</b><p>{me.city} · {me.email} · {me.phone}<br/>{me.linkedin.replace('https://','')} · {me.github.replace('https://','')}</p><p><b>Recherche un PFE de 6 mois — février 2027</b> · GenAI, RAG, Machine Learning, Data Science</p></div>
+ <div style={{display:'flex',gap:'.5rem'}}><QRCodeSVG value={me.linkedin} size={70} level="H"/><QRCodeSVG value={me.github} size={70} level="H"/></div></header>
+ <h3>Formation</h3><p><b>Cycle ingénieur en informatique — Data Science & IA</b>, Université Mundiapolis (2024–2027)<br/>Classes préparatoires intégrées, Université Mundiapolis (2022–2024)</p>
+ <h3>Expériences</h3><p><b>Full Stack Developer — Payment Center for Africa</b> (févr.–juin 2026) : application de gestion des litiges et chargebacks — réclamations, workflows métier, prévention des doublons, génération de lettres, export Excel, aperçu PDF. React, TypeScript, Spring Boot, Oracle, RTK Query.</p>
+ <p><b>Salesforce Developer Intern — NBS Consulting</b> (juil.–août 2025) : application de gestion du recrutement. Salesforce, Apex, objets personnalisés.</p>
+ <h3>Projets</h3><ul>{projects.filter(p=>p.cat.includes('Generative')||p.cat==='NLP'||p.cat==='Cloud & DevOps').map(p=><li key={p.t}><b>{p.t}</b> — {p.d} <i>({p.tech.join(', ')})</i></li>)}</ul>
+ <h3>Compétences</h3><p><b>IA & Data :</b> Python, ML, Deep Learning, NLP, GenAI, RAG, LLM, bases vectorielles · <b>Data/BI :</b> SQL, PostgreSQL, Oracle, ETL, Pentaho, Power BI · <b>Dev :</b> React, TypeScript, Java, Spring Boot, FastAPI, Salesforce, Apex · <b>Cloud :</b> Docker, Kubernetes, AWS, Git, Redis, MinIO</p>
+ <h3>Leadership & distinctions</h3><p>AIESEC (2 ans) : National VP Talent Management & International Exchanges ; National Team Data Analyst · GenTech : Vice-présidente · NXP Cup : 2ème place · Job Dating Mundiapolis 2025 : 1er prix</p></div>
+
 export default function App(){
+ const [isCv,setIsCv]=useState(location.hash==='#cv')
+ useEffect(()=>{const f=()=>{setIsCv(location.hash==='#cv');window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
  const [lang,setLang]=useState<'fr'|'en'>('fr'),[dark,setDark]=useState(false),[act,setAct]=useState('home')
  const [cat,setCat]=useState('all'),[q,setQ]=useState(''),[open,setOpen]=useState<Project|null>(null),[lb,setLb]=useState<string|null>(null),[sent,setSent]=useState('')
  const t=T[lang]; const hasMail=!!me.email
@@ -38,20 +51,22 @@ export default function App(){
  async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget)
   if(!f.get('name')||!/^\S+@\S+\.\S+$/.test(String(f.get('email')))||!f.get('message')){setSent('Champs invalides ❌');return}
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f as unknown as Record<string,string>).toString()});setSent(r.ok?'Merci ! Message envoyé ✅':'Erreur ❌')}catch{setSent('Erreur réseau ❌')}}
+ if(isCv)return <CV/>
  return <>
  <nav>{ids.map((i,k)=><a key={i} href={'#'+i} className={act===i?'on':''}>{t.nav[k]}</a>)}<span className="sp"/>
-  <a className="btn" href={me.cv[lang]} download>CV</a><button onClick={()=>setLang(lang==='fr'?'en':'fr')}>{lang==='fr'?'EN':'FR'}</button><button onClick={()=>setDark(!dark)} aria-label="Thème">{dark?'☀':'☾'}</button></nav>
+  <a className="btn" href="#cv">CV</a><button onClick={()=>setLang(lang==='fr'?'en':'fr')}>{lang==='fr'?'EN':'FR'}</button><button onClick={()=>setDark(!dark)} aria-label="Thème">{dark?'☀':'☾'}</button></nav>
 
  <section id="home"><div className="hero"><Reveal><div>
   <p className="hand">{t.hand}</p><h1>Aya<br/>Kmaiti</h1><p style={{fontSize:'1.3rem',fontWeight:600}}>{me.title}</p>
   <p className="quote">« {t.tag} »</p><p><span className="tape">{t.avail}</span></p>
-  <div style={{display:'flex',gap:'.6rem',flexWrap:'wrap'}}><a className="btn w" href="#projects">{t.proj}</a><a className="btn" href={me.cv[lang]} download>{t.cv}</a><a className="btn" href="#contact">{t.contact}</a></div>
+  <div style={{display:'flex',gap:'.6rem',flexWrap:'wrap'}}><a className="btn w" href="#projects">{t.proj}</a><a className="btn" href="#cv">{t.cv}</a><a className="btn" href="#contact">{t.contact}</a></div>
   <p><a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> · <a href={me.github} target="_blank" rel="noreferrer">GitHub</a>{hasMail&&<> · <a href={`mailto:${me.email}`}>Gmail</a></>}</p></div></Reveal>
-  <Reveal><Pol src={img.hero} cap="NXP Cup · 2ème prix ✦" r={3}/></Reveal></div></section>
+  <Reveal><div style={{position:'relative'}}><Pol src={img.hero} cap="NXP Cup · 2ème prix ✦" r={3}/><div className="sticker">PFE<br/>02·2027</div></div></Reveal></div></section>
+ <div className="marq"><div>{Array(6).fill('GENERATIVE AI ✦ RAG ✦ MACHINE LEARNING ✦ DATA SCIENCE ✦ ').join('')}</div></div>
 
  <section id="about"><h2>2022 → 2027</h2><Reveal><div className="grid">
   {[['Technology','Développement, Data Science, IA'],['Leadership','Management, responsabilité, accompagnement'],['Innovation','Résoudre des problèmes, créer du concret']].map(([a,b])=><div className="card" key={a}><b>{a}</b><p>{b}</p></div>)}</div>
-  <p className="hand">2022–2024 · Classes préparatoires intégrées — Mundiapolis<br/>2024–2027 · Cycle ingénieur, Data Science & IA — Mundiapolis</p></Reveal></section>
+  <div className="tl">{[['2022','Classes préparatoires intégrées — Mundiapolis'],['2024','Cycle ingénieur, Data Science & IA'],['2025','Stage Salesforce · NXP Cup 🥈'],['2026','Stage Full Stack · Job Dating 🥇'],['2027','PFE — février : la suite ?']].map(([y,x],i)=><motion.div key={y} initial={{opacity:0,x:-30}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.1}}><span className="xxl" style={{fontSize:'2.4rem'}}>{y}</span><p>{x}</p></motion.div>)}</div></Reveal></section>
 
  <section id="exp"><h2>{lang==='fr'?'Expériences':'Experience'}</h2><div className="grid">
   <div className="card"><b>Payment Center for Africa — Full Stack Developer</b><p>Févr.–juin 2026 · Gestion des litiges & chargebacks (réclamations, workflows, doublons, lettres, export Excel, aperçu PDF).</p>{['React','TypeScript','Spring Boot','Oracle','REST','RTK Query'].map(x=><span className="chip" key={x}>{x}</span>)}</div>
