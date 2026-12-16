@@ -206,3 +206,271 @@ input,textarea{background:var(--surface);border-color:var(--border);border-radiu
 .hand-note{bottom:-77px}
 .hero-visual{margin-bottom:63px}
 @media(max-width:560px){.hand-note{bottom:-43px}.hero-visual{margin-bottom:43px}.portrait-caption{min-height:32px}}
+
+/* Correction du badge Data → IA → Impact */
+.hero-visual .floating {
+  position: absolute;
+  z-index: 10;
+  bottom: 45px;
+  left: 0;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 3px 4px 0 var(--border);
+}
+
+/* Adaptation mobile */
+@media (max-width: 560px) {
+  .hero-visual .floating {
+    bottom: 25px;
+    left: 0;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}
+/* ===== STATISTIQUES — PREMIUM EDITORIAL ===== */
+
+#home ~ .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+#home ~ .stats > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: 170px;
+  padding: 24px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 4px 5px 0 var(--border);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+/* Couleurs des cartes */
+
+#home ~ .stats > div:nth-child(1) {
+  background: var(--surface2);
+}
+
+#home ~ .stats > div:nth-child(2) {
+  background: var(--surface);
+}
+
+#home ~ .stats > div:nth-child(3) {
+  background: color-mix(
+    in srgb, var(--lavender) 35%, var(--surface)
+  );
+}
+
+#home ~ .stats > div:nth-child(4) {
+  background: color-mix(
+    in srgb, var(--rose) 35%, var(--surface)
+  );
+}
+
+/* Chiffres agrandis */
+
+#home ~ .stats strong {
+  font-family: Playfair, Georgia, serif;
+  font-size: 58px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  color: var(--blue);
+  letter-spacing: -3px;
+}
+
+/* Petite ligne décorative */
+
+#home ~ .stats strong::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+/* Titres */
+
+#home ~ .stats span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Animation au survol */
+
+#home ~ .stats > div:hover {
+  transform: translateY(-6px);
+  box-shadow: 5px 9px 0 var(--border);
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 900px) {
+  #home ~ .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  #home ~ .stats > div {
+    min-height: 135px;
+    padding: 16px;
+  }
+
+  #home ~ .stats strong {
+    font-size: 44px;
+  }
+
+  #home ~ .stats span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home ~ .stats > div {
+    transition: none;
+  }
+
+  #home ~ .stats > div:hover {
+    transform: none;
+  }
+}
+/* ===== ANIMATED EDITORIAL RIBBON ===== */
+
+.ribbon-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 50px 0;
+  margin: 15px 0 25px;
+}
+
+/* Bande inclinée */
+
+.ribbon {
+  width: 106%;
+  margin-left: -3%;
+  background: #303a6a;
+  color: #fff9ee;
+  border-top: 1px solid #cbd2f4;
+  border-bottom: 5px solid #e7a9c4;
+  transform: rotate(-1.5deg);
+  overflow: hidden;
+  box-shadow: 0 6px 0 #303a6a15;
+}
+
+/* Animation continue */
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbonScroll 26s linear infinite;
+  will-change: transform;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Typographie */
+
+.ribbon-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 7px;
+  white-space: nowrap;
+
+  font-family: Manrope, sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Étoiles rose poudré */
+
+.ribbon-star {
+  color: #e7a9c4;
+  font-size: 24px;
+  display: inline-block;
+}
+
+/* Mouvement horizontal infini */
+
+@keyframes ribbonScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause lorsque la souris passe dessus */
+
+.ribbon:hover .ribbon-track {
+  animation-play-state: paused;
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .ribbon {
+  background: #424a77;
+  color: #fff9ee;
+  border-bottom-color: #e7a9c4;
+  border-top-color: #b5c3fb;
+}
+
+/* Responsive mobile */
+
+@media (max-width: 560px) {
+  .ribbon-section {
+    padding: 30px 0;
+    margin: 10px 0;
+  }
+
+  .ribbon {
+    transform: rotate(-1.5deg);
+  }
+
+  .ribbon-group span {
+    font-size: 16px;
+    padding: 12px 6px;
+    gap: 10px;
+  }
+
+  .ribbon-star {
+    font-size: 18px;
+  }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+}
